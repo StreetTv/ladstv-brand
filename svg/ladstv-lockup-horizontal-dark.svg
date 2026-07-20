@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 96">
+  <title>LADS TV horizontal lockup  dark surfaces</title>
+  <!-- Wordmark uses Inter as a proxy for PP Neue Montreal; replace with outlined paths for production print. -->
+  <path d="M16 16 H60 V36 H36 V60 H16 Z" fill="#FAFAF8"/>
+  <path d="M80 36 V80 H36 V60 H60 V36 Z" fill="#FF4B26"/>
+  <text x="104" y="61" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="34" font-weight="650" letter-spacing="3.2" fill="#FAFAF8">LADS TV</text>
+</svg>

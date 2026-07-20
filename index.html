@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LADS TV — Brand Identity Guidelines</title>
+    <link rel="icon" href="svg/ladstv-favicon.svg" type="image/svg+xml" />
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+      :root {
+        --carbon: #14181c;
+        --paper: #fafaf8;
+        --signal: #ff4b26;
+        --night: #0b0d0f;
+        --slate: #5c6670;
+        --mist: #c6cdd2;
+        --hairline: #e4e6e3;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+        margin: 0;
+        background: var(--paper);
+        color: var(--carbon);
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .container { max-width: 1060px; margin: 0 auto; padding: 0 28px 96px; }
+
+      /* ---------- typography ---------- */
+      h1 { font-size: 44px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; margin: 0; }
+      h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 6px; }
+      h3 { font-size: 15px; font-weight: 600; margin: 0 0 4px; }
+      p  { margin: 0 0 12px; max-width: 68ch; }
+      .muted { color: var(--slate); }
+      .small { font-size: 13px; }
+
+      .section { padding: 56px 0 8px; border-top: 1px solid var(--hairline); margin-top: 48px; }
+      .section:first-of-type { border-top: 0; margin-top: 0; }
+      .kicker {
+        font-size: 12px; font-weight: 600; letter-spacing: 0.14em;
+        text-transform: uppercase; color: var(--signal); margin-bottom: 10px;
+      }
+
+      /* ---------- hero ---------- */
+      .hero { padding: 84px 0 30px; }
+      .hero-row { display: flex; gap: 48px; align-items: center; flex-wrap: wrap; }
+      .hero-copy { flex: 1; min-width: 300px; }
+
+      /* ---------- tiles / artboards ---------- */
+      .grid { display: grid; gap: 18px; }
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .grid-4 { grid-template-columns: repeat(4, 1fr); }
+      @media (max-width: 860px) {
+        .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
+        h1 { font-size: 34px; }
+      }
+      @media (max-width: 540px) {
+        .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      }
+
+      .tile { border: 1px solid var(--hairline); border-radius: 10px; overflow: hidden; background: #fff; }
+      .tile-stage { display: flex; align-items: center; justify-content: center; min-height: 170px; padding: 24px; }
+      .tile-meta { border-top: 1px solid var(--hairline); padding: 10px 14px 12px; background: #fff; }
+      .tile-meta h3 { font-size: 13px; }
+      .tile-meta p { font-size: 12px; color: var(--slate); margin: 0; }
+
+      .bg-paper  { background: var(--paper); }
+      .bg-night  { background: var(--night); }
+      .bg-signal { background: var(--signal); }
+      .bg-photo  {
+        background-color: #3a4148;
+        background-image:
+          radial-gradient(circle at 25% 30%, #566069 0 18%, transparent 18%),
+          radial-gradient(circle at 70% 65%, #2c3238 0 24%, transparent 24%);
+      }
+
+      .download-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+      .download {
+        display: inline-block; padding: 5px 12px;
+        border: 1px solid var(--carbon); border-radius: 999px;
+        color: var(--carbon); text-decoration: none;
+        font-size: 12px; font-weight: 600; background: transparent; cursor: pointer;
+      }
+      .download:hover { background: var(--carbon); color: var(--paper); }
+      .download.png { border-color: var(--signal); color: var(--signal); }
+      .download.png:hover { background: var(--signal); color: #fff; border-color: var(--signal); }
+      .download.primary {
+        background: var(--carbon); color: var(--paper); border-color: var(--carbon);
+      }
+      .download.primary:hover { background: var(--signal); border-color: var(--signal); }
+
+      /* ---------- mark via <use>, colored with custom properties ---------- */
+      .mark { display: block; }
+      .v-color    { --ma: var(--carbon); --mb: var(--signal); }
+      .v-mono     { --ma: var(--carbon); --mb: var(--carbon); }
+      .v-reversed { --ma: var(--paper);  --mb: var(--signal); }
+      .v-onsignal { --ma: var(--carbon); --mb: var(--paper);  }
+      .v-white    { --ma: #ffffff;       --mb: #ffffff;       }
+
+      /* ---------- lockups ---------- */
+      .lockup { display: flex; align-items: center; gap: 18px; }
+      .wordmark {
+        font-weight: 650; letter-spacing: 0.09em; white-space: nowrap;
+        font-variation-settings: 'wght' 650;
+      }
+      .lockup-stacked { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+
+      /* ---------- swatches ---------- */
+      .swatch-chip { height: 84px; border-radius: 8px; border: 1px solid var(--hairline); }
+      .swatch h3 { margin-top: 8px; }
+      .swatch p { font-size: 12px; color: var(--slate); margin: 0; }
+
+      /* ---------- diagrams ---------- */
+      .diagram-row { display: flex; gap: 36px; align-items: flex-start; flex-wrap: wrap; margin-top: 12px; }
+      .diagram { border: 1px solid var(--hairline); border-radius: 10px; background: #fff; padding: 18px; }
+
+      /* ---------- rules lists ---------- */
+      ul.rules { list-style: none; padding: 0; margin: 8px 0 0; max-width: 68ch; }
+      ul.rules li { padding: 7px 0 7px 26px; position: relative; border-bottom: 1px solid var(--hairline); font-size: 14px; }
+      ul.rules li:last-child { border-bottom: 0; }
+      ul.rules li::before { position: absolute; left: 2px; font-weight: 700; }
+      ul.do li::before { content: '+'; color: var(--carbon); }
+      ul.dont li::before { content: '\00d7'; color: var(--signal); }
+
+      /* ---------- incorrect-usage effects ---------- */
+      .fx-stretch  { transform: scaleX(1.45); }
+      .fx-rotate   { transform: rotate(90deg); }
+      .fx-shadow   { filter: drop-shadow(4px 6px 6px rgba(0,0,0,0.45)); }
+      .fx-outline path { fill: none !important; stroke: var(--carbon); stroke-width: 3; }
+
+      .badge { position: absolute; top: 10px; left: 10px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; }
+      .badge.no  { color: var(--signal); }
+      .tile-stage { position: relative; }
+
+      /* ---------- scale strip ---------- */
+      .scale-strip { display: flex; align-items: flex-end; gap: 40px; flex-wrap: wrap; padding: 26px 24px; border: 1px solid var(--hairline); border-radius: 10px; background: #fff; }
+      .scale-item { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+      .scale-item span { font-size: 12px; color: var(--slate); }
+
+      table { border-collapse: collapse; width: 100%; max-width: 720px; font-size: 14px; }
+      th, td { text-align: left; padding: 9px 14px 9px 0; border-bottom: 1px solid var(--hairline); }
+      th { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--slate); font-weight: 600; }
+      code { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 0.9em; background: #efefec; padding: 1px 6px; border-radius: 4px; }
+    </style>
+  </head>
+  <body>
+    <!-- Master mark symbol. Color via --ma / --mb custom properties. -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="window-mark" viewBox="0 0 96 96">
+        <path d="M16 16 H60 V36 H36 V60 H16 Z" fill="var(--ma, #14181c)" />
+        <path d="M80 36 V80 H36 V60 H60 V36 Z" fill="var(--mb, #ff4b26)" />
+      </symbol>
+    </svg>
+
+    <div class="container">
+      <!-- ================= HERO ================= -->
+      <header class="hero">
+        <div class="hero-row">
+          <svg class="mark v-color" width="168" height="168"><use href="#window-mark" /></svg>
+          <div class="hero-copy">
+            <div class="kicker">Brand Identity Guidelines · v2.0 · July 2026</div>
+            <h1>LADS TV<br />The Window</h1>
+            <p class="muted" style="margin-top: 14px">
+              Two identical L-forms — the LADS initial, doubled — rotate 180° and lock together into two
+              overlapping squares. Their intersection stays empty: a window. The two solids are the two sides
+              of the marketplace, advertisers and screen owners. The window is what they trade — the screen.
+            </p>
+          </div>
+        </div>
+      </header>
+
+      <!-- ================= 01 BRAND IDEA ================= -->
+      <section class="section">
+        <div class="kicker">01 — Brand idea</div>
+        <h2>The medium completes the mark</h2>
+        <p>
+          Because the window is negative space, whatever surface the logo lands on shows through it. On a
+          billboard, the window is the billboard. In dark mode, it is dark. On a kiosk boot screen, it is the
+          screen itself. The identity restates the business in one gesture: LADS TV owns the empty rectangle
+          where content appears.
+        </p>
+        <p class="muted small">
+          The window is never filled, decorated, or occupied — protecting it is the single most important rule
+          in this document.
+        </p>
+      </section>
+
+      <!-- ================= 02 CONSTRUCTION ================= -->
+      <section class="section">
+        <div class="kicker">02 — Construction</div>
+        <h2>Geometry</h2>
+        <p>
+          The mark is drawn on a 24-unit grid. Each square measures 11u with 5u arms; the forms are offset by
+          5u, leaving a 6u window. The figure spans 16u and carries exact two-fold rotational symmetry — it is
+          self-centering and identical when rotated 180°.
+        </p>
+        <div class="diagram-row">
+          <div class="diagram">
+            <svg width="264" height="264" viewBox="0 0 96 96">
+              <g stroke="#e4e6e3" stroke-width="0.4">
+                <path d="M8 0V96M16 0V96M24 0V96M32 0V96M40 0V96M48 0V96M56 0V96M64 0V96M72 0V96M80 0V96M88 0V96" />
+                <path d="M0 8H96M0 16H96M0 24H96M0 32H96M0 40H96M0 48H96M0 56H96M0 64H96M0 72H96M0 80H96M0 88H96" />
+              </g>
+              <path d="M16 16 H60 V36 H36 V60 H16 Z" fill="none" stroke="#14181c" stroke-width="1.2" />
+              <path d="M80 36 V80 H36 V60 H60 V36 Z" fill="none" stroke="#14181c" stroke-width="1.2" />
+              <rect x="36" y="36" width="24" height="24" fill="none" stroke="#ff4b26" stroke-width="0.8" stroke-dasharray="2.5 2.5" />
+              <text x="38" y="11.5" font-size="5.5" fill="#5c6670" font-family="Inter, sans-serif">11u square</text>
+              <text x="19" y="49" font-size="5.5" fill="#5c6670" font-family="Inter, sans-serif">5u</text>
+              <text x="40" y="50" font-size="5.5" fill="#ff4b26" font-family="Inter, sans-serif">6u win</text>
+            </svg>
+          </div>
+          <div style="flex: 1; min-width: 280px">
+            <h3>Optical corrections (locked, do not re-derive)</h3>
+            <ul class="rules do">
+              <li>Window widened from 5u to 6u — ink spreads at distance and small sizes; the void must win</li>
+              <li>Signal sits on the lower-right form so chromatic weight settles low and the mark feels grounded</li>
+              <li>Corners stay sharp in canonical form; a 0.5u corner ease is permitted only below 24&nbsp;px raster</li>
+              <li>180° rotation is identical by design and therefore always safe; 90° rotation is forbidden</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 03 VARIANTS ================= -->
+      <section class="section">
+        <div class="kicker">03 — Color variants</div>
+        <h2>Four approved variants, no others</h2>
+        <div class="grid grid-4" style="margin-top: 18px">
+          <div class="tile">
+            <div class="tile-stage bg-paper">
+              <svg class="mark v-color" width="88" height="88"><use href="#window-mark" /></svg>
+            </div>
+            <div class="tile-meta">
+              <h3>Color — primary</h3>
+              <p>Carbon + Signal on light surfaces</p>
+              <div class="download-row">
+                <a class="download" href="svg/ladstv-mark-color.svg" download>SVG</a>
+                <a class="download png" href="png/ladstv-mark-color-512.png" download>PNG 512</a>
+                <a class="download png" href="png/ladstv-mark-color-1024.png" download>PNG 1024</a>
+              </div>
+            </div>
+          </div>
+          <div class="tile">
+            <div class="tile-stage bg-paper">
+              <svg class="mark v-mono" width="88" height="88"><use href="#window-mark" /></svg>
+            </div>
+            <div class="tile-meta">
+              <h3>Monochrome</h3>
+              <p>Single-ink print, engraving, emboss</p>
+              <div class="download-row">
+                <a class="download" href="svg/ladstv-mark-mono.svg" download>SVG</a>
+                <a class="download png" href="png/ladstv-mark-mono-512.png" download>PNG 512</a>
+                <a class="download png" href="png/ladstv-mark-mono-1024.png" download>PNG 1024</a>
+              </div>
+            </div>
+          </div>
+          <div class="tile">
+            <div class="tile-stage bg-night">
+              <svg class="mark v-reversed" width="88" height="88"><use href="#window-mark" /></svg>
+            </div>
+            <div class="tile-meta">
+              <h3>Reversed</h3>
+              <p>Dark mode, kiosks, night OOH</p>
+              <div class="download-row">
+                <a class="download" href="svg/ladstv-mark-reversed.svg" download>SVG</a>
+                <a class="download png" href="png/ladstv-mark-reversed-512.png" download>PNG 512</a>
+                <a class="download png" href="png/ladstv-mark-reversed-1024.png" download>PNG 1024</a>
+              </div>
+            </div>
+          </div>
+          <div class="tile">
+            <div class="tile-stage bg-signal">
+              <svg class="mark v-onsignal" width="88" height="88"><use href="#window-mark" /></svg>
+            </div>
+            <div class="tile-meta">
+              <h3>On Signal</h3>
+              <p>Brand-color fields, events, merch</p>
+              <div class="download-row">
+                <a class="download" href="svg/ladstv-mark-on-signal.svg" download>SVG</a>
+                <a class="download png" href="png/ladstv-mark-on-signal-512.png" download>PNG 512</a>
+                <a class="download png" href="png/ladstv-mark-on-signal-1024.png" download>PNG 1024</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="muted small" style="margin-top: 14px">
+          Pure black
+          (<a class="download" href="svg/ladstv-mark-black.svg" download style="margin:0">SVG</a>
+          <a class="download png" href="png/ladstv-mark-black-512.png" download style="margin:0">PNG</a>
+          and pure white
+          <a class="download" href="svg/ladstv-mark-white.svg" download style="margin:0">SVG</a>
+          <a class="download png" href="png/ladstv-mark-white-512.png" download style="margin:0">PNG</a>
+          for single-ink print and photographic backgrounds.
+        </p>
+      </section>
+
+      <!-- ================= 03b SOCIAL / PROFILE ================= -->
+      <section class="section">
+        <div class="kicker">03b — Social &amp; profile images</div>
+        <h2>Ready for LinkedIn, Instagram, X, Facebook, WhatsApp</h2>
+        <p>
+          Square PNGs with solid backgrounds — drop straight into social profile photo uploads.
+          Prefer <strong>1024×1024</strong> for best quality; platforms downscale automatically.
+        </p>
+        <div class="grid grid-4" style="margin-top: 18px">
+          <div class="tile">
+            <div class="tile-stage bg-night" style="padding: 0; min-height: 0">
+              <img src="png/ladstv-app-icon-512.png" alt="App icon profile" width="100%" style="display:block" />
+            </div>
+            <div class="tile-meta">
+              <h3>App icon — recommended</h3>
+              <p>Best default for social profiles &amp; avatars</p>
+              <div class="download-row">
+                <a class="download primary" href="png/ladstv-app-icon-1024.png" download>Download PNG 1024</a>
+                <a class="download png" href="png/ladstv-app-icon-512.png" download>512</a>
+              </div>
+            </div>
+          </div>
+          <div class="tile">
+            <div class="tile-stage bg-paper" style="padding: 0; min-height: 0">
+              <img src="png/ladstv-profile-light-512.png" alt="Light profile" width="100%" style="display:block" />
+            </div>
+            <div class="tile-meta">
+              <h3>Profile — light</h3>
+              <p>Paper background, color mark</p>
+              <div class="download-row">
+                <a class="download primary" href="png/ladstv-profile-light-1024.png" download>Download PNG 1024</a>
+                <a class="download png" href="png/ladstv-profile-light-512.png" download>512</a>
+              </div>
+            </div>
+          </div>
+          <div class="tile">
+            <div class="tile-stage bg-night" style="padding: 0; min-height: 0">
+              <img src="png/ladstv-profile-dark-512.png" alt="Dark profile" width="100%" style="display:block" />
+            </div>
+            <div class="tile-meta">
+              <h3>Profile — dark</h3>
+              <p>Carbon background, reversed mark</p>
+              <div class="download-row">
+                <a class="download primary" href="png/ladstv-profile-dark-1024.png" download>Download PNG 1024</a>
+                <a class="download png" href="png/ladstv-profile-dark-512.png" download>512</a>
+              </div>
+            </div>
+          </div>
+          <div class="tile">
+            <div class="tile-stage bg-signal" style="padding: 0; min-height: 0">
+              <img src="png/ladstv-profile-signal-512.png" alt="Signal profile" width="100%" style="display:block" />
+            </div>
+            <div class="tile-meta">
+              <h3>Profile — Signal</h3>
+              <p>Brand-color field for bold presence</p>
+              <div class="download-row">
+                <a class="download primary" href="png/ladstv-profile-signal-1024.png" download>Download PNG 1024</a>
+                <a class="download png" href="png/ladstv-profile-signal-512.png" download>512</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="muted small" style="margin-top: 14px">
+          Transparent marks (for overlays / custom backgrounds) are in section 03 above.
+          Tip: for LinkedIn / Instagram company logos, use <strong>App icon</strong> or <strong>Profile — dark</strong>.
+        </p>
+      </section>
+
+      <!-- ================= 04 LOCKUPS ================= -->
+      <section class="section">
+        <div class="kicker">04 — Lockups</div>
+        <h2>Symbol, horizontal, stacked</h2>
+        <div class="grid grid-3" style="margin-top: 18px">
+          <div class="tile">
+            <div class="tile-stage bg-paper">
+              <div class="lockup">
+                <svg class="mark v-color" width="56" height="56"><use href="#window-mark" /></svg>
+                <span class="wordmark" style="font-size: 26px">LADS&nbsp;TV</span>
+              </div>
+            </div>
+            <div class="tile-meta">
+              <h3>Horizontal — default</h3>
+              <p>Websites, dashboards, documents, email signatures</p>
+              <div class="download-row">
+                <a class="download" href="svg/ladstv-lockup-horizontal-light.svg" download>SVG light</a>
+                <a class="download" href="svg/ladstv-lockup-horizontal-dark.svg" download>SVG dark</a>
+              </div>
+              <div class="download-row">
+                <a class="download primary" href="png/ladstv-lockup-horizontal-light-512.png" download>PNG light</a>
+                <a class="download png" href="png/ladstv-lockup-horizontal-dark-512.png" download>PNG dark</a>
+                <a class="download png" href="png/ladstv-lockup-horizontal-transparent-512.png" download>PNG transparent</a>
+              </div>
+              <div class="download-row">
+                <a class="download png" href="png/ladstv-lockup-horizontal-light-256.png" download>256 light</a>
+                <a class="download png" href="png/ladstv-lockup-horizontal-dark-256.png" download>256 dark</a>
+              </div>
+            </div>
+          </div>
+          <div class="tile">
+            <div class="tile-stage bg-paper">
+              <div class="lockup-stacked">
+                <svg class="mark v-color" width="64" height="64"><use href="#window-mark" /></svg>
+                <span class="wordmark" style="font-size: 19px">LADS&nbsp;TV</span>
+              </div>
+            </div>
+            <div class="tile-meta">
+              <h3>Stacked</h3>
+              <p>Square placements, splash screens, posters</p>
+              <div class="download-row">
+                <a class="download primary" href="png/ladstv-lockup-stacked-light-1024.png" download>PNG light 1024</a>
+                <a class="download png" href="png/ladstv-lockup-stacked-dark-1024.png" download>PNG dark</a>
+              </div>
+              <div class="download-row">
+                <a class="download png" href="png/ladstv-lockup-stacked-light-512.png" download>512 light</a>
+                <a class="download png" href="png/ladstv-lockup-stacked-transparent-1024.png" download>Transparent</a>
+              </div>
+            </div>
+          </div>
+          <div class="tile">
+            <div class="tile-stage bg-paper">
+              <svg class="mark v-color" width="72" height="72"><use href="#window-mark" /></svg>
+            </div>
+            <div class="tile-meta">
+              <h3>Symbol only</h3>
+              <p>Icons, favicons, merch, vehicle detail</p>
+              <div class="download-row">
+                <a class="download primary" href="png/ladstv-lockup-symbol-light-1024.png" download>PNG light 1024</a>
+                <a class="download png" href="png/ladstv-lockup-symbol-dark-1024.png" download>PNG dark</a>
+              </div>
+              <div class="download-row">
+                <a class="download png" href="png/ladstv-lockup-symbol-transparent-1024.png" download>Transparent</a>
+                <a class="download png" href="png/ladstv-lockup-symbol-light-512.png" download>512 light</a>
+                <a class="download" href="svg/ladstv-mark-color.svg" download>SVG</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="muted small" style="margin-top: 14px">
+          The wordmark is always a single color — Carbon on light, Paper on dark. Only the symbol carries
+          Signal. Every lockup is therefore two inks maximum. Transparent PNGs have no background for
+          overlays on photos or colored UI.
+        </p>
+      </section>
+
+      <!-- ================= 05 TYPOGRAPHY ================= -->
+      <section class="section">
+        <div class="kicker">05 — Typography</div>
+        <h2>Geometric grotesk, three proprietary cuts</h2>
+        <p>
+          Wordmark: <strong>PP Neue Montreal</strong> (primary), Söhne or Inter Display as licensed fallbacks.
+          This page renders Inter as the working proxy. Product UI and documents use Inter across weights
+          400–700.
+        </p>
+        <ul class="rules do">
+          <li>Flat-sheared S terminals echo the mark's right angles</li>
+          <li>The A crossbar aligns to the window's lower edge in the horizontal lockup</li>
+          <li>TV is tracked +40 and optically kerned off LADS — the name reads as brand + medium, not one shout</li>
+        </ul>
+        <div class="tile" style="margin-top: 18px">
+          <div class="tile-stage bg-paper" style="flex-direction: column; gap: 10px">
+            <span class="wordmark" style="font-size: 44px">LADS&nbsp;TV</span>
+            <span class="muted small">Wordmark proxy — Inter 650, tracking +9%</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 06 COLOR ================= -->
+      <section class="section">
+        <div class="kicker">06 — Color</div>
+        <h2>Carbon structure, Paper space, Signal attention</h2>
+        <p>
+          Technology defaults to blue; the street does not. DOOH lives among signage, where red-orange owns
+          attention and heritage. Signal deepens the legacy red (#FF4B36 → #FF4B26) rather than abandoning its
+          equity. Composition ratio: 60% Carbon / 30% Paper / 10% Signal.
+        </p>
+        <div class="grid grid-4" style="margin-top: 18px; grid-template-columns: repeat(5, 1fr)">
+          <div class="swatch">
+            <div class="swatch-chip" style="background: var(--carbon)"></div>
+            <h3>Carbon</h3><p>#14181C · structure, text, icons · 60%</p>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background: var(--paper)"></div>
+            <h3>Paper</h3><p>#FAFAF8 · light surfaces, reversed mark · 30%</p>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background: var(--signal)"></div>
+            <h3>Signal</h3><p>#FF4B26 · accent, earned attention only · 10%</p>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background: var(--slate)"></div>
+            <h3>Slate</h3><p>#5C6670 · secondary text, UI support</p>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background: var(--mist)"></div>
+            <h3>Mist</h3><p>#C6CDD2 · hairlines, disabled states</p>
+          </div>
+        </div>
+        <p class="muted small" style="margin-top: 16px">
+          Accessibility: Carbon on Paper ≈ 16:1 (AAA). Signal is reserved for graphic shapes at ≥3:1 contrast
+          and is never used for running text. Dark-mode surface is Night #0B0D0F.
+        </p>
+      </section>
+
+      <!-- ================= 07 CLEAR SPACE & MINIMUM SIZES ================= -->
+      <section class="section">
+        <div class="kicker">07 — Clear space &amp; minimum sizes</div>
+        <h2>One arm of air, always</h2>
+        <div class="diagram-row">
+          <div class="diagram">
+            <svg width="240" height="240" viewBox="0 0 136 136">
+              <rect x="8" y="8" width="120" height="120" fill="none" stroke="#c6cdd2" stroke-width="1" stroke-dasharray="4 4" />
+              <g transform="translate(20 20)">
+                <path d="M16 16 H60 V36 H36 V60 H16 Z" fill="#14181c" />
+                <path d="M80 36 V80 H36 V60 H60 V36 Z" fill="#ff4b26" />
+              </g>
+              <text x="14" y="20" font-size="7" fill="#5c6670" font-family="Inter, sans-serif">5u</text>
+            </svg>
+          </div>
+          <div style="flex: 1; min-width: 280px">
+            <table>
+              <thead><tr><th>Asset</th><th>Digital minimum</th><th>Print minimum</th></tr></thead>
+              <tbody>
+                <tr><td>Symbol</td><td>16 px</td><td>5 mm</td></tr>
+                <tr><td>Horizontal lockup</td><td>90 px</td><td>25 mm</td></tr>
+                <tr><td>Stacked lockup</td><td>64 px</td><td>18 mm</td></tr>
+              </tbody>
+            </table>
+            <p class="muted small" style="margin-top: 12px">
+              Clear space equals one arm width (5u) on all sides, measured from the outer edges of the figure.
+              Nothing enters the clear space, and nothing ever enters the window.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 08 SCALE TEST ================= -->
+      <section class="section">
+        <div class="kicker">08 — Scale</div>
+        <h2>Same geometry at every size</h2>
+        <p>No simplified small-size variant exists or is needed — one set of paths serves every placement.</p>
+        <div class="scale-strip">
+          <div class="scale-item">
+            <svg class="mark v-color" width="96" height="96"><use href="#window-mark" /></svg><span>96 px</span>
+          </div>
+          <div class="scale-item">
+            <svg class="mark v-color" width="64" height="64"><use href="#window-mark" /></svg><span>64 px</span>
+          </div>
+          <div class="scale-item">
+            <svg class="mark v-color" width="32" height="32"><use href="#window-mark" /></svg><span>32 px</span>
+          </div>
+          <div class="scale-item">
+            <svg class="mark v-color" width="24" height="24"><use href="#window-mark" /></svg><span>24 px</span>
+          </div>
+          <div class="scale-item">
+            <svg class="mark v-color" width="16" height="16"><use href="#window-mark" /></svg><span>16 px</span>
+          </div>
+          <div class="scale-item">
+            <img src="svg/ladstv-app-icon.svg" width="72" height="72" alt="App icon" style="border-radius: 17px" />
+            <span>App icon</span>
+          </div>
+        </div>
+        <p class="muted small" style="margin-top: 12px">
+          App icon (<a class="download" href="svg/ladstv-app-icon.svg" download style="margin:0">SVG</a>) —
+          Carbon rounded square, reversed mark at 58% of tile.
+          Favicon (<a class="download" href="svg/ladstv-favicon.svg" download style="margin:0">SVG</a>) — symbol alone.
+        </p>
+      </section>
+
+      <!-- ================= 09 INCORRECT USAGE ================= -->
+      <section class="section">
+        <div class="kicker">09 — Incorrect usage</div>
+        <h2>Never</h2>
+        <div class="grid grid-4" style="margin-top: 18px">
+          <div class="tile">
+            <div class="tile-stage bg-paper">
+              <span class="badge no">✕</span>
+              <svg width="80" height="80" viewBox="0 0 96 96">
+                <path d="M16 16 H60 V36 H36 V60 H16 Z" fill="#14181c" />
+                <path d="M80 36 V80 H36 V60 H60 V36 Z" fill="#ff4b26" />
+                <rect x="36" y="36" width="24" height="24" fill="#ff4b26" />
+              </svg>
+            </div>
+            <div class="tile-meta"><h3>Filled window</h3><p>The window is the mark — it stays empty</p></div>
+          </div>
+          <div class="tile">
+            <div class="tile-stage bg-paper">
+              <span class="badge no">✕</span>
+              <svg class="mark v-color fx-rotate" width="80" height="80"><use href="#window-mark" /></svg>
+            </div>
+            <div class="tile-meta"><h3>Rotated 90°</h3><p>Only 0° and the identical 180° exist</p></div>
+          </div>
+          <div class="tile">
+            <div class="tile-stage bg-paper">
+              <span class="badge no">✕</span>
+              <svg class="mark v-color fx-stretch" width="80" height="80"><use href="#window-mark" /></svg>
+            </div>
+            <div class="tile-meta"><h3>Stretched</h3><p>Proportions are locked</p></div>
+          </div>
+          <div class="tile">
+            <div class="tile-stage bg-paper">
+              <span class="badge no">✕</span>
+              <svg width="80" height="80" viewBox="0 0 96 96">
+                <defs>
+                  <linearGradient id="badgrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#ff4b26" /><stop offset="1" stop-color="#7b2ff7" />
+                  </linearGradient>
+                </defs>
+                <path d="M16 16 H60 V36 H36 V60 H16 Z" fill="url(#badgrad)" />
+                <path d="M80 36 V80 H36 V60 H60 V36 Z" fill="url(#badgrad)" />
+              </svg>
+            </div>
+            <div class="tile-meta"><h3>Gradients</h3><p>Flat solids only, forever</p></div>
+          </div>
+          <div class="tile">
+            <div class="tile-stage bg-paper">
+              <span class="badge no">✕</span>
+              <svg class="mark v-color fx-shadow" width="80" height="80"><use href="#window-mark" /></svg>
+            </div>
+            <div class="tile-meta"><h3>Effects</h3><p>No shadows, glows, bevels, or 3D</p></div>
+          </div>
+          <div class="tile">
+            <div class="tile-stage bg-paper">
+              <span class="badge no">✕</span>
+              <svg width="80" height="80" viewBox="0 0 96 96">
+                <path d="M16 16 H60 V36 H36 V60 H16 Z" fill="#8e44ad" />
+                <path d="M80 36 V80 H36 V60 H60 V36 Z" fill="#27ae60" />
+              </svg>
+            </div>
+            <div class="tile-meta"><h3>Recolored</h3><p>Only the four approved variants</p></div>
+          </div>
+          <div class="tile">
+            <div class="tile-stage bg-paper">
+              <span class="badge no">✕</span>
+              <svg width="80" height="80" viewBox="0 0 96 96">
+                <path d="M16 16 H60 V36 H36 V60 H16 Z" fill="none" stroke="#14181c" stroke-width="3" />
+                <path d="M80 36 V80 H36 V60 H60 V36 Z" fill="none" stroke="#14181c" stroke-width="3" />
+              </svg>
+            </div>
+            <div class="tile-meta"><h3>Outlined</h3><p>The mark is solid mass, not a stroke</p></div>
+          </div>
+          <div class="tile">
+            <div class="tile-stage bg-photo">
+              <span class="badge no">✕</span>
+              <svg class="mark v-mono" width="80" height="80"><use href="#window-mark" /></svg>
+            </div>
+            <div class="tile-meta"><h3>Low contrast</h3><p>Use white or reversed on busy/dark imagery</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 10 ASSETS ================= -->
+      <section class="section">
+        <div class="kicker">10 — Assets &amp; naming</div>
+        <h2>File naming convention</h2>
+        <p><code>ladstv-[asset]-[variant].[format]</code></p>
+        <table style="margin-top: 10px">
+          <thead><tr><th>File</th><th>Use</th></tr></thead>
+          <tbody>
+            <tr><td><code>ladstv-mark-*.svg</code></td><td>Vector masters (print / scale freely)</td></tr>
+            <tr><td><code>png/ladstv-mark-*-512.png</code> / <code>-1024.png</code></td><td>Transparent mark rasters</td></tr>
+            <tr><td><code>png/ladstv-lockup-horizontal-{light,dark,transparent}-512.png</code></td><td>Horizontal lockup images</td></tr>
+            <tr><td><code>png/ladstv-lockup-stacked-{light,dark,transparent}-1024.png</code></td><td>Stacked lockup images</td></tr>
+            <tr><td><code>png/ladstv-lockup-symbol-{light,dark,transparent}-1024.png</code></td><td>Symbol-only images</td></tr>
+            <tr><td><code>png/ladstv-app-icon-1024.png</code></td><td>Social profile / app icon (recommended)</td></tr>
+            <tr><td><code>png/ladstv-profile-{light,dark,signal}-1024.png</code></td><td>Square profile photos</td></tr>
+            <tr><td><code>ladstv-lockup-horizontal-light.svg</code> / <code>-dark.svg</code></td><td>Default lockup vectors</td></tr>
+            <tr><td><code>ladstv-favicon.svg</code></td><td>Browser favicon</td></tr>
+          </tbody>
+        </table>
+        <p class="muted small" style="margin-top: 16px">
+          Lockup SVGs render the wordmark with Inter as a live-text proxy — outline the type (PP Neue Montreal)
+          before production print. Raster exports (PNG @1x/2x/4x) derive from these masters; never redraw.
+        </p>
+      </section>
+    </div>
+  </body>
+</html>
